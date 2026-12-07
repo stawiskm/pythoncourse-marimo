@@ -1,3 +1,11 @@
 Code_Examples/Day 4/Data/Pancreas
 .vscode
 Assignments/StudAssignments/**
+
+# marimo / Python
+.venv/
+__pycache__/
+__marimo__/
+_site/
+# von Lektion 1 beim Üben angelegt
+notizen/

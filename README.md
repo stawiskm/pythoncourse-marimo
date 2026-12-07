@@ -2,6 +2,27 @@
 
 Welcome to the Python Course File Hub! This repository serves as a central hub for all the materials related to the Python course. Whether you're a student looking for lecture notes, code examples, or assignments, you'll find everything you need right here. Our organized folder structure ensures seamless navigation and easy access to course content, allowing you to engage with the materials efficiently.
 
+## ✨ Neu: Lektion 1 als interaktives marimo-Notebook
+
+| | |
+|---|---|
+| 🌐 **Im Browser** (ohne Installation) | [stawiskm.github.io/pythoncourse-marimo/lektion01](https://stawiskm.github.io/pythoncourse-marimo/lektion01/) |
+| 💻 **Auf dem eigenen Rechner** | [Anleitung: LOKAL_STARTEN.md](LOKAL_STARTEN.md) |
+| 📄 **Notebook-Datei** | [`notebooks/lektion01_python_und_dein_rechner.py`](notebooks/lektion01_python_und_dein_rechner.py) |
+
+Kurzfassung für den eigenen Rechner (mit [uv](https://docs.astral.sh/uv/)):
+
+```bash
+git clone https://github.com/stawiskm/pythoncourse-marimo.git
+cd pythoncourse-marimo
+uv run marimo edit notebooks/lektion01_python_und_dein_rechner.py
+```
+
+Oder per Doppelklick: `start_marimo.command` (macOS), `start_marimo.bat` (Windows), `start_marimo.sh` (Linux).
+
+Die Online-Version wird bei jedem Push auf `student` automatisch von
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) gebaut (`marimo export html-wasm`).
+
 ## 🎥 Video Tutorials
 Each lecture includes comprehensive video explanations:
 - [**Git Version Control**](Lecture_Notes/Git01-101_Explained__From_Chaos_to_Control.mp4)

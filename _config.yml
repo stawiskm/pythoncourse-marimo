@@ -14,6 +14,13 @@ exclude:
   - README.md
   - LICENSE
   - .gitignore
+  - .venv/
+  - notebooks/
+  - pyproject.toml
+  - uv.lock
+  - start_marimo.sh
+  - start_marimo.bat
+  - start_marimo.command
 
 # Site settings
 author: "Python Course Team"

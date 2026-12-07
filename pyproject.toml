@@ -1,0 +1,16 @@
+[project]
+name = "pythoncourse"
+version = "0.1.0"
+description = "Python-Kurs: interaktive Lektionen als marimo-Notebooks"
+readme = "LOKAL_STARTEN.md"
+requires-python = ">=3.11"
+dependencies = [
+    "marimo>=0.26",
+]
+
+[tool.uv]
+package = false
+
+# marimo-Einstellungen für alle Notebooks in diesem Kurs
+[tool.marimo.runtime]
+auto_instantiate = true   # Beim Öffnen sofort alle Zellen ausführen (lokal und im Browser)

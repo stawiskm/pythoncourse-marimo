@@ -9,6 +9,10 @@ title: "Programming with Python"
 ## Introduction
 [🎥 Video: Python Programming 101](Python01-py101_The_Builder_s_Journey__A_Guide_to_Python.mp4)
 
+## ✨ Interactive Lesson (marimo)
+- [▶️ **Lektion 1: Python & dein Rechner**](https://stawiskm.github.io/pythoncourse-marimo/lektion01/) - runs in your browser, no installation
+- [💻 **Run it on your own computer**](../LOKAL_STARTEN.md) - setup guide (uv / pip / start scripts)
+
 ## 🚀 Practice in Google Colab
 - [🟢 **Beginner Level**](https://colab.research.google.com/github/stawiskm/pythoncourse/blob/student/Coding/Level%200%20(Beginner)/Py01-py101-b.ipynb) - Start here if you're new
 - [🟡 **Easy Level**](https://colab.research.google.com/github/stawiskm/pythoncourse/blob/student/Coding/Level%201%20(Easy)/Py01-py101.ipynb) - Basic understanding

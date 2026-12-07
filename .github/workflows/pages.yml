@@ -1,0 +1,60 @@
+# Baut die Kursseite (Jekyll) und exportiert alle marimo-Lektionen aus notebooks/
+# als WebAssembly-Seiten. Ergebnis: https://stawiskm.github.io/pythoncourse-marimo/
+#   notebooks/lektion01_….py  ➜  /lektion01/
+name: Kursseite veröffentlichen
+
+on:
+  push:
+    branches: [student]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/configure-pages@v6
+
+      - name: Bestehende Kursseite mit Jekyll bauen
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - uses: astral-sh/setup-uv@v10
+
+      - name: marimo-Lektionen als WebAssembly-Seiten exportieren
+        run: |
+          # Jekyll läuft in Docker und hinterlässt _site als root.
+          sudo chown -R "$(id -u):$(id -g)" _site
+          for nb in notebooks/lektion*.py; do
+            name="$(basename "$nb" .py)"
+            ziel="_site/${name%%_*}"          # lektion01_xyz ➜ _site/lektion01
+            echo "::group::$nb ➜ $ziel"
+            uv run marimo export html-wasm "$nb" -o "$ziel" --mode edit
+            echo "::endgroup::"
+          done
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
